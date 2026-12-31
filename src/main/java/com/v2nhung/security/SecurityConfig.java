@@ -45,9 +45,6 @@ public class SecurityConfig {
                 .sessionManagement(httpSession ->
                         httpSession.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
 
-//                // cors
-//                .cors(cors -> cors.configurationSource(corsConfigurationSource()))
-
                 // csrf
                 .csrf(AbstractHttpConfigurer::disable)
 
@@ -69,18 +66,5 @@ public class SecurityConfig {
         keycloakProvider.setJwtAuthenticationConverter(keycloakJwtConverter);
 
         return new ProviderManager(List.of(keycloakProvider, simpleProvider));
-    }
-
-    private CorsConfigurationSource corsConfigurationSource() {
-        UrlBasedCorsConfigurationSource source = new UrlBasedCorsConfigurationSource();
-
-        CorsConfiguration configuration = new CorsConfiguration();
-        configuration.setAllowedMethods(Collections.singletonList("*"));
-        configuration.setAllowedHeaders(Collections.singletonList("*"));
-        configuration.setAllowCredentials(false);
-        configuration.setAllowedOrigins(Collections.singletonList("*"));
-
-        source.registerCorsConfiguration("/**", configuration);
-        return source;
     }
 }
